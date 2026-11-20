@@ -2,7 +2,7 @@
 
 계약서 파일을 업로드하면 AI가 분석해 리스크 리포트를 생성하고, 필요 시 전문가 검토를 연결해주는 서비스입니다. FastAPI 백엔드 + React(Vite) 프론트엔드로 구성되어 있으며 Vercel에 배포됩니다.
 
-## 최근 업데이트 (2026-10)
+## 최근 업데이트 (2026-11)
 
 ### 🎉 12월까지 전 기능 무료 체험 중
 
@@ -69,6 +69,7 @@ AI가 생성한 분석 결과는 **변호사법상 법률자문이 아닌 참고
 | `/fidic-history` | FIDIC 히스토리 (`FIDICHistoryPage.tsx`) | 사용자가 저장한 FIDIC 대조/비교 결과 이력 조회 |
 | `/standard-contract-compare` | 표준계약서 비교 (`StandardContractComparePage.tsx`) | 대리점·OEM/ODM·라이선스 계약 초안을 표준 관행과 대조, 결과 저장·PDF/JSON/CSV/Excel 내보내기 |
 | `/standard-contract-history` | 표준계약서 비교 히스토리 (`StandardContractHistoryPage.tsx`) | 사용자가 저장한 표준계약서 비교 결과 이력 조회(계약유형별 필터) |
+| `/regulatory-analysis` | 인허가·규제 분석 (`RegulatoryAnalysisPage.tsx`) | 화학·제약·인프라 프로젝트의 국가/업종별 필요 인허가 분석, 갭 진단, 신청서 초안 확인 |
 
 ### 핵심 기능
 
@@ -129,6 +130,12 @@ AI가 생성한 분석 결과는 **변호사법상 법률자문이 아닌 참고
 │   ├── feedback_loop.py    # 전문가(변호사) 판단 수정 이력 구조화
 │   ├── benchmark.py        # 자체 Contract Intelligence Benchmark 채점기
 │   ├── standard_contract_catalog.py
+│   ├── standard_contract_comparison.py # 대리점/OEM·ODM/라이선스 계약 비교 엔진
+│   ├── fidic_comparison.py             # FIDIC 표준 대조 엔진
+│   ├── contract_generator.py           # 템플릿 기반 계약서 초안 생성
+│   ├── regulatory_ontology.py          # RegTech: 국가/업종별 인허가 지식 그래프
+│   ├── regulatory_analyzer.py          # RegTech: 필요 인허가 추출 + 갭 진단 + 신청서 초안
+│   ├── metrics.py          # API 성능/사용량 지표 수집
 │   ├── mailer.py           # 전문가 검토 요청 메일 발송
 │   └── translator.py
 ├── api/index.py            # Vercel Python 함수 엔트리포인트 (server.py의 app을 감쌈)
@@ -170,6 +177,7 @@ AI가 생성한 분석 결과는 **변호사법상 법률자문이 아닌 참고
 | DELETE | `/api/v1/fidic/compare/history/{comparison_id}` | 저장된 FIDIC 비교 결과 삭제 |
 | DELETE | `/api/v1/fidic/compare/history/batch-delete` | 저장된 FIDIC 비교 결과 일괄 삭제 |
 | POST | `/api/v1/fidic/compare/export`, `export-json`, `export-csv`, `export-excel` | FIDIC 비교표 내보내기 (PDF/JSON/CSV/Excel) |
+| POST | `/api/v1/regulatory/analyze` | 프로젝트·제품 사양 → 필요 인허가 목록 + 선행 절차 순서 + 신청서 초안 반환 |
 
 ## Contract Intelligence 아키텍처
 
