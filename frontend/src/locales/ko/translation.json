@@ -107,7 +107,7 @@
     "freeTrial": "🎉 12월까지 전 기능 무료 체험 중",
     "uploadCta": "계약서 업로드하고 분석하기",
     "uploadCtaLoading": "분석 중... (최대 1분)",
-    "formats": ".txt · .pdf · .docx · .doc · 최대 20페이지"
+    "formats": ".txt · .pdf · .docx · .doc · 최대 90페이지"
   },
   "metrics": {
     "item1": {
@@ -434,7 +434,7 @@
     "tabFile": "파일 업로드",
     "tabPaste": "텍스트 붙여넣기",
     "formats": "지원 형식: .txt · .pdf · .docx · .doc (스캔 이미지 PDF는 미지원)",
-    "maxPages": "최대 20페이지까지 업로드할 수 있습니다.",
+    "maxPages": "최대 90페이지까지 업로드할 수 있습니다.",
     "pasteLabel": "계약서 텍스트 붙여넣기",
     "pastePlaceholder": "계약서 전문 또는 주요 조항을 붙여넣기 하세요...",
     "pasteCta": "텍스트 분석하기",

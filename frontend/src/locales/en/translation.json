@@ -107,7 +107,7 @@
     "subtitle": "For every kind of overseas contract — including complex, large-scale FIDIC and EPC work tied to overseas infrastructure investment and construction project financing — an AI trained directly by overseas legal experts delivers a translation summary, key risks, and a negotiation checklist all at once.",
     "uploadCta": "Upload and Analyze Contract",
     "uploadCtaLoading": "Analyzing... (up to 1 min)",
-    "formats": ".txt · .pdf · .docx · .doc · up to 20 pages"
+    "formats": ".txt · .pdf · .docx · .doc · up to 90 pages"
   },
   "metrics": {
     "item1": {
@@ -434,7 +434,7 @@
     "tabFile": "Upload File",
     "tabPaste": "Paste Text",
     "formats": "Supported formats: .txt · .pdf · .docx · .doc (scanned image PDFs not supported)",
-    "maxPages": "You can upload up to 20 pages.",
+    "maxPages": "You can upload up to 90 pages.",
     "pasteLabel": "Paste Contract Text",
     "pastePlaceholder": "Paste the full contract text or key clauses here...",
     "pasteCta": "Analyze Text",
