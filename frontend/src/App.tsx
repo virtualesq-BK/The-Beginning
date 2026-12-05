@@ -173,8 +173,13 @@ export default function App() {
     if (!showIntro) return;
     const video = introVideoRef.current;
     if (!video) return;
-    video.muted = true;
-    video.play().catch(() => setNeedsSoundTap(true));
+    // 소리 있는 재생을 먼저 시도하고, 브라우저가 차단하면 무음 재생 + 소리 켜기 버튼
+    video.muted = false;
+    video.play().catch(() => {
+      video.muted = true;
+      setNeedsSoundTap(true);
+      video.play().catch(() => {});
+    });
   }, [showIntro]);
 
   function closeIntro() {
@@ -348,8 +353,6 @@ export default function App() {
               ref={introVideoRef}
               src={heroVideo}
               playsInline
-              muted
-              autoPlay
               onEnded={closeIntro}
               className="w-full bg-black"
             />
