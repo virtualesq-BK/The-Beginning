@@ -157,16 +157,29 @@ export default function App() {
   const standardContractsRef = useRef<HTMLElement>(null);
   const constructionSpecialRef = useRef<HTMLElement>(null);
   const introVideoRef = useRef<HTMLVideoElement>(null);
-  const [showIntro, setShowIntro] = useState(true);
+  const [showIntro, setShowIntro] = useState(false);
   const [needsSoundTap, setNeedsSoundTap] = useState(false);
 
+  // 동영상 시청 여부: 로그인 사용자는 user.id 기반, 비로그인은 anonymous 키로 1회만 표시
   useEffect(() => {
+    const storageKey = user ? `intro_watched_${user.id}` : "intro_watched_anonymous";
+    const alreadyWatched = localStorage.getItem(storageKey);
+    if (!alreadyWatched) {
+      setShowIntro(true);
+    }
+  }, [user]);
+
+  useEffect(() => {
+    if (!showIntro) return;
     const video = introVideoRef.current;
     if (!video) return;
+    video.muted = true;
     video.play().catch(() => setNeedsSoundTap(true));
-  }, []);
+  }, [showIntro]);
 
   function closeIntro() {
+    const storageKey = user ? `intro_watched_${user.id}` : "intro_watched_anonymous";
+    localStorage.setItem(storageKey, "1");
     setShowIntro(false);
   }
 
@@ -335,6 +348,8 @@ export default function App() {
               ref={introVideoRef}
               src={heroVideo}
               playsInline
+              muted
+              autoPlay
               onEnded={closeIntro}
               className="w-full bg-black"
             />
